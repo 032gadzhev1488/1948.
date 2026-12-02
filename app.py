@@ -22,10 +22,10 @@ if "lessons" not in st.session_state:
 if "messages" not in st.session_state:
   st.session_state.messages = [{
       "role": "assistant",
-      (
-          "content"
-      ): "Здравей! Аз съм твоят училищен асистент. Можеш да ме питаш за"
-      " ученици, оценки или уроци.",
+      "content": (
+          "Здравей! Аз съм твоят училищен асистент. Можеш да ме питаш за"
+          " ученици, оценки или уроци."
+      ),
   }]
 
 # Навигация в лявата лента
@@ -71,7 +71,7 @@ elif menu == "Добави Ученик/Оценка":
     student_name = st.text_input("Име на ученика")
     subject = st.selectbox(
         "Предмет",
-        ["Математика", "Български език", "Английски език", "История", "Иформатика"],
+        ["Математика", "Български език", "Английски език", "История", "Информатика"],
     )
     grade = st.slider("Оценка", min_value=2, max_value=6, value=5)
     submit = st.form_submit_button("Запиши оценка")
@@ -86,7 +86,7 @@ elif menu == "Добави Ученик/Оценка":
             "Оценка": grade,
         })
         st.success(
-            f"Успяхте да добавите оценка {grade} за {student_name по предмет"
+            f"Успяхте да добавите оценка {grade} за {student_name} по предмет"
             f" {subject}!"
         )
       else:
